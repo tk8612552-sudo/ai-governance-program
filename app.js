@@ -150,6 +150,7 @@ function render(page = currentPage) {
     if (active) item.setAttribute("aria-current", "page");
     else item.removeAttribute("aria-current");
   });
+  document.querySelector("#assessment-nav-count").textContent = assessments.filter((assessment) => assessment.status !== "Approved").length;
   bindPageControls();
 }
 
@@ -193,6 +194,55 @@ function bindPageControls() {
   document.querySelector("#status-filter")?.addEventListener("change", filterModels);
 }
 
+function openAssessmentForm() {
+  const form = document.querySelector("#assessment-form");
+  const modelSelect = form.elements.model;
+  modelSelect.innerHTML = models.map((model) => `<option value="${escapeHtml(model.name)}">${escapeHtml(model.name)}</option>`).join("");
+  const defaultDueDate = new Date();
+  defaultDueDate.setDate(defaultDueDate.getDate() + 7);
+  const dueDateField = form.elements.dueDate;
+  dueDateField.min = new Date().toISOString().slice(0, 10);
+  dueDateField.value = defaultDueDate.toISOString().slice(0, 10);
+  const selectedModel = models.find((model) => model.name === modelSelect.value);
+  if (selectedModel) form.elements.risk.value = selectedModel.risk;
+  document.querySelector("#assessment-modal").showModal();
+}
+
+document.querySelector("#assessment-model").addEventListener("change", (event) => {
+  const selectedModel = models.find((model) => model.name === event.currentTarget.value);
+  if (selectedModel) document.querySelector("#assessment-risk").value = selectedModel.risk;
+});
+
+document.querySelector("#assessment-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const values = new FormData(form);
+  const dueDate = new Date(`${values.get("dueDate")}T00:00:00`);
+  const formattedDueDate = new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(dueDate);
+  const assessment = {
+    name: values.get("model"),
+    type: values.get("type"),
+    risk: values.get("risk"),
+    status: "Pending",
+    date: `Due ${formattedDueDate}`,
+    reviewer: values.get("reviewer").trim(),
+    notes: values.get("notes").trim(),
+  };
+  assessments.unshift(assessment);
+  auditEvents.unshift({
+    time: "Just now",
+    description: `<strong>Jordan Davis</strong> created a ${escapeHtml(assessment.type)} for ${escapeHtml(assessment.name)}`,
+    actor: "Jordan Davis",
+    type: "Risk review",
+    className: "risk",
+  });
+  document.querySelector("#assessment-modal").close();
+  form.reset();
+  render(currentPage);
+  showToast(`Assessment started for ${assessment.name}.`);
+});
+
 document.querySelector(".global-search").addEventListener("keydown", (event) => {
   if (event.key !== "Enter") return;
   event.preventDefault();
@@ -213,7 +263,7 @@ document.addEventListener("click", (event) => {
   if (!action) return;
   if (action.dataset.action === "add-model") document.querySelector("#model-modal").showModal();
   if (action.dataset.action === "export") exportModels();
-  if (action.dataset.action === "start-assessment") showToast("Assessment template is ready to configure.");
+  if (action.dataset.action === "start-assessment") openAssessmentForm();
   if (action.dataset.action === "new-policy") showToast("New policy draft created.");
   if (action.dataset.action === "policy-detail") showToast(`${action.dataset.policy}: policy details are up to date.`);
 });
