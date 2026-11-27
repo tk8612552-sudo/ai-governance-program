@@ -261,6 +261,8 @@ document.addEventListener("click", (event) => {
   }
   const action = event.target.closest("[data-action]");
   if (!action) return;
+  if (action.dataset.action === "open-account") document.querySelector("#account-modal").showModal();
+  if (action.dataset.action === "close-account") document.querySelector("#account-modal").close();
   if (action.dataset.action === "add-model") document.querySelector("#model-modal").showModal();
   if (action.dataset.action === "export") exportModels();
   if (action.dataset.action === "start-assessment") openAssessmentForm();

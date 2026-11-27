@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#071126" />
     <title>AI Governance Program</title>
-    <link rel="stylesheet" href="styles.css?v=3" />
-    <script src="app.js?v=3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=4" />
+    <script src="app.js?v=4" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -36,7 +36,7 @@
       <main class="main-content">
         <header class="topbar">
           <label class="global-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input type="search" placeholder="Search..." aria-label="Search governance workspace" /></label>
-          <div class="topbar-actions"><button class="icon-button notification-button" aria-label="Notifications"><svg viewBox="0 0 20 20"><path d="M15.5 8a5.5 5.5 0 0 0-11 0c0 6-2 6-2 7.5h15C17.5 14 15.5 14 15.5 8ZM8 18h4"/></svg><i></i></button><span class="topbar-avatar">K</span><span class="account-name"><strong>Kavin</strong><small>Administrator</small></span><span class="profile-more">⌄</span></div>
+          <div class="topbar-actions"><button class="icon-button notification-button" aria-label="Notifications"><svg viewBox="0 0 20 20"><path d="M15.5 8a5.5 5.5 0 0 0-11 0c0 6-2 6-2 7.5h15C17.5 14 15.5 14 15.5 8ZM8 18h4"/></svg><i></i></button><button class="account-button" type="button" data-action="open-account" aria-label="Kavin account, Administrator" aria-haspopup="dialog"><span class="topbar-avatar" aria-hidden="true">K</span><span class="account-name"><strong>Kavin</strong><small>Administrator</small></span><span class="profile-more" aria-hidden="true">⌄</span></button></div>
         </header>
         <div id="page-content" class="page-content" aria-live="polite"></div>
       </main>
@@ -70,6 +70,17 @@
         <div class="form-row"><label>Policy owner<input name="owner" required maxlength="60" placeholder="e.g. Risk &amp; Compliance" /></label><label>Initial status<select name="status"><option>Draft</option><option>In review</option></select></label></div>
         <div class="modal-actions"><button class="button button-quiet" value="cancel">Cancel</button><button class="button button-primary" value="default">Create policy</button></div>
       </form>
+    </dialog>
+    <dialog class="modal account-modal" id="account-modal" aria-labelledby="account-title">
+      <div class="account-modal-body">
+        <div class="modal-heading"><div><span class="eyebrow">ACCOUNT</span><h2 id="account-title">Kavin</h2><p>Your AI Governance workspace profile.</p></div><button class="modal-close" type="button" data-action="close-account" aria-label="Close dialog">×</button></div>
+        <div class="account-details">
+          <div><span>Role</span><strong>Administrator</strong></div>
+          <div><span>Workspace</span><strong>AI Governance</strong></div>
+        </div>
+        <p class="account-note">This is a demo profile. Sign-in, user administration, and account persistence are not enabled.</p>
+        <div class="modal-actions"><button class="button button-primary" type="button" data-action="close-account">Close</button></div>
+      </div>
     </dialog>
   </body>
 </html>
