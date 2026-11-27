@@ -14,6 +14,7 @@ To share the project, send `AI-Governance-Project.zip`. The recipient can extrac
 - Model inventory with search, risk/status filters, CSV export, and a model registration form.
 - Risk assessment form for selecting a model, assessment type, risk tier, reviewer, due date, and notes; submitted assessments appear in the register and audit log.
 - Policy creation form; new policies appear in the policy cards and audit log.
+- Notifications panel with recent workspace updates and a mark-all-as-read action.
 - Administrator account button opens a profile dialog showing the demo user's role and workspace.
 - Policy cards with ownership and completion progress.
 - Chronological audit log.
