@@ -264,9 +264,45 @@ document.addEventListener("click", (event) => {
   if (action.dataset.action === "add-model") document.querySelector("#model-modal").showModal();
   if (action.dataset.action === "export") exportModels();
   if (action.dataset.action === "start-assessment") openAssessmentForm();
-  if (action.dataset.action === "new-policy") showToast("New policy draft created.");
+  if (action.dataset.action === "new-policy") document.querySelector("#policy-modal").showModal();
   if (action.dataset.action === "policy-detail") showToast(`${action.dataset.policy}: policy details are up to date.`);
 });
+
+document.querySelector("#policy-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const values = new FormData(form);
+  const name = values.get("name").trim();
+  if (policies.some((policy) => policy.name.toLowerCase() === name.toLowerCase())) {
+    form.elements.name.setCustomValidity("A policy with this name already exists.");
+    form.elements.name.reportValidity();
+    return;
+  }
+  form.elements.name.setCustomValidity("");
+  const policy = {
+    name,
+    description: values.get("description").trim(),
+    status: values.get("status"),
+    progress: 0,
+    updated: "Created today",
+    owner: values.get("owner").trim(),
+  };
+  policies.unshift(policy);
+  auditEvents.unshift({
+    time: "Just now",
+    description: `<strong>Jordan Davis</strong> created the ${escapeHtml(policy.name)} policy`,
+    actor: "Jordan Davis",
+    type: "Policy",
+    className: "policy",
+  });
+  document.querySelector("#policy-modal").close();
+  form.reset();
+  render(currentPage);
+  showToast(`${policy.name} added to policies.`);
+});
+
+document.querySelector("#policy-form").elements.name.addEventListener("input", (event) => event.currentTarget.setCustomValidity(""));
 
 document.querySelector("#model-form").addEventListener("submit", (event) => {
   event.preventDefault();

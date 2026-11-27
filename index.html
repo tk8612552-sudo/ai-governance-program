@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#071126" />
     <title>AI Governance Program</title>
-    <link rel="stylesheet" href="styles.css?v=2" />
-    <script src="app.js?v=2" defer></script>
+    <link rel="stylesheet" href="styles.css?v=3" />
+    <script src="app.js?v=3" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -60,6 +60,15 @@
         <div class="form-row"><label>Reviewer<input name="reviewer" maxlength="60" placeholder="e.g. Alex Chen" /></label><label>Due date<input name="dueDate" type="date" required /></label></div>
         <label>Review notes<textarea name="notes" rows="3" maxlength="300" placeholder="What should the reviewer focus on?"></textarea></label>
         <div class="modal-actions"><button class="button button-quiet" value="cancel">Cancel</button><button class="button button-primary" value="default">Create assessment</button></div>
+      </form>
+    </dialog>
+    <dialog class="modal" id="policy-modal">
+      <form method="dialog" id="policy-form">
+        <div class="modal-heading"><div><span class="eyebrow">POLICY MANAGEMENT</span><h2>Create a policy</h2><p>Add a governance policy to your workspace.</p></div><button class="modal-close" value="cancel" aria-label="Close dialog">×</button></div>
+        <label>Policy name<input name="name" required maxlength="70" placeholder="e.g. Model Monitoring Standard" /></label>
+        <label>Description<textarea name="description" rows="3" required maxlength="220" placeholder="What does this policy cover?"></textarea></label>
+        <div class="form-row"><label>Policy owner<input name="owner" required maxlength="60" placeholder="e.g. Risk &amp; Compliance" /></label><label>Initial status<select name="status"><option>Draft</option><option>In review</option></select></label></div>
+        <div class="modal-actions"><button class="button button-quiet" value="cancel">Cancel</button><button class="button button-primary" value="default">Create policy</button></div>
       </form>
     </dialog>
   </body>
