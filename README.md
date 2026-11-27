@@ -1,0 +1,22 @@
+# AI Governance Program
+
+A responsive AI governance dashboard inspired by the reference image, with a dark navy interface and sections for monitoring AI systems, risk, bias, privacy, and compliance.
+
+## Run locally
+
+Open `index.html` in a modern browser. No build step, package installation, or server is required.
+
+To share the project, send `AI-Governance-Project.zip`. The recipient can extract the ZIP and open `index.html`.
+
+## What’s included
+
+- Dashboard with AI system and compliance metrics, a stacked risk chart, risk-by-type visualization, recent activity, compliance status, and security/privacy metrics.
+- Model inventory with search, risk/status filters, CSV export, and a model registration form.
+- Risk assessment register with review status and risk tiers.
+- Policy cards with ownership and completion progress.
+- Chronological audit log.
+- Responsive layouts for desktop and mobile.
+
+## Prototype notes
+
+The dashboard uses illustrative sample metrics and in-memory demo data. New models are only kept for the current browser session; there is no backend, authentication, persistence, or real assessment workflow. Metrics and sample records are for demonstration, not legal or regulatory advice. Add appropriate storage, access controls, audit retention, and review processes before using this as an operational governance system.
