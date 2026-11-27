@@ -36,7 +36,7 @@
       <main class="main-content">
         <header class="topbar">
           <label class="global-search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input type="search" placeholder="Search..." aria-label="Search governance workspace" /></label>
-          <div class="topbar-actions"><button class="icon-button notification-button" aria-label="Notifications"><svg viewBox="0 0 20 20"><path d="M15.5 8a5.5 5.5 0 0 0-11 0c0 6-2 6-2 7.5h15C17.5 14 15.5 14 15.5 8ZM8 18h4"/></svg><i></i></button><button class="account-button" type="button" data-action="open-account" aria-label="Kavin account, Administrator" aria-haspopup="dialog"><span class="topbar-avatar" aria-hidden="true">K</span><span class="account-name"><strong>Kavin</strong><small>Administrator</small></span><span class="profile-more" aria-hidden="true">⌄</span></button></div>
+          <div class="topbar-actions"><button class="icon-button notification-button" type="button" data-action="open-notifications" aria-label="Notifications, 3 unread" aria-haspopup="dialog" aria-controls="notifications-modal"><svg viewBox="0 0 20 20"><path d="M15.5 8a5.5 5.5 0 0 0-11 0c0 6-2 6-2 7.5h15C17.5 14 15.5 14 15.5 8ZM8 18h4"/></svg><i class="notification-count" aria-hidden="true">3</i></button><button class="account-button" type="button" data-action="open-account" aria-label="Kavin account, Administrator" aria-haspopup="dialog"><span class="topbar-avatar" aria-hidden="true">K</span><span class="account-name"><strong>Kavin</strong><small>Administrator</small></span><span class="profile-more" aria-hidden="true">⌄</span></button></div>
         </header>
         <div id="page-content" class="page-content" aria-live="polite"></div>
       </main>
@@ -70,6 +70,17 @@
         <div class="form-row"><label>Policy owner<input name="owner" required maxlength="60" placeholder="e.g. Risk &amp; Compliance" /></label><label>Initial status<select name="status"><option>Draft</option><option>In review</option></select></label></div>
         <div class="modal-actions"><button class="button button-quiet" value="cancel">Cancel</button><button class="button button-primary" value="default">Create policy</button></div>
       </form>
+    </dialog>
+    <dialog class="modal notifications-modal" id="notifications-modal" aria-labelledby="notifications-title">
+      <div class="notifications-body">
+        <div class="modal-heading"><div><span class="eyebrow">WORKSPACE UPDATES</span><h2 id="notifications-title">Notifications</h2><p>Recent activity that may need your attention.</p></div><button class="modal-close" type="button" data-action="close-notifications" aria-label="Close notifications">×</button></div>
+        <div class="notification-list">
+          <article class="notification-item"><span class="notification-dot urgent"></span><div><strong>Risk assessment due soon</strong><p>Talent Match v2 review is due Oct 30.</p><time>Today</time></div></article>
+          <article class="notification-item"><span class="notification-dot"></span><div><strong>Policy review in progress</strong><p>Generative AI Usage is awaiting review.</p><time>Yesterday</time></div></article>
+          <article class="notification-item"><span class="notification-dot"></span><div><strong>Model inventory updated</strong><p>Customer Support Copilot risk tier was updated.</p><time>Oct 24, 2025</time></div></article>
+        </div>
+        <div class="modal-actions"><button class="button button-quiet" type="button" data-action="mark-notifications-read">Mark all as read</button><button class="button button-primary" type="button" data-action="close-notifications">Done</button></div>
+      </div>
     </dialog>
     <dialog class="modal account-modal" id="account-modal" aria-labelledby="account-title">
       <div class="account-modal-body">

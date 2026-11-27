@@ -200,6 +200,18 @@ td { padding: 12px 13px; border-top: 1px solid #f0f2f0; color: #5f6b66; font-siz
 .account-details > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 12px; border: 1px solid #32476a; border-radius: 6px; color: #afbdd4; font-size: 11px; }
 .account-details strong { color: #edf2ff; font-weight: 600; }
 .account-note { margin: 15px 0 4px; color: #afbdd4; font-size: 10px; line-height: 1.5; }
+.notifications-body { padding: 23px; }
+.notifications-modal .modal-heading { margin-bottom: 12px; }
+.notification-list { display: grid; }
+.notification-item { display: grid; grid-template-columns: 9px 1fr; gap: 11px; padding: 14px 2px; border-bottom: 1px solid #24395d; }
+.notification-item:last-child { border-bottom: 0; }
+.notification-item strong { color: #eef3ff; font-size: 11px; }
+.notification-item p { margin: 4px 0; color: #afbdd4; font-size: 10px; line-height: 1.5; }
+.notification-item time { color: #91a2bf; font-size: 9px; }
+.notification-dot { width: 7px; height: 7px; margin-top: 3px; border-radius: 50%; background: #54a2ff; }
+.notification-dot.urgent { background: #ff6579; }
+.notification-list.all-read .notification-dot { background: #52617b; }
+.notification-list.all-read .notification-item strong { color: #aab8d0; }
 
 @media (min-width: 1500px) { .page-content { padding-top: 43px; } }
 @media (max-width: 1050px) { .sidebar { width: 215px; } .main-content { margin-left: 215px; } .page-content { padding-right: 25px; padding-left: 25px; } .topbar { padding-right: 25px; padding-left: 25px; } .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .content-grid { grid-template-columns: 1fr; } .overview-side { grid-template-columns: 1fr 1fr; } }
@@ -258,8 +270,8 @@ body { background: #071126; color: #eaf0ff; font-family: Arial, sans-serif; }
 .global-search input::placeholder { color: #91a0bd; }
 .topbar-actions { gap: 10px; margin-left: auto; }
 .icon-button { color: #c1cce0; }
-.notification-button i { top: 0; right: 0; width: 16px; height: 16px; display: grid; place-items: center; border: 0; background: #f03e54; color: #fff; font-size: 9px; }
-.notification-button i::after { content: "3"; }
+.notification-button .notification-count { position: absolute; top: 0; right: 0; display: grid; width: 16px; height: 16px; place-items: center; border: 0; border-radius: 50%; background: #f03e54; color: #fff; font-size: 9px; font-style: normal; }
+.notification-button .notification-count[hidden] { display: none; }
 .topbar-avatar { width: 34px; height: 34px; background: linear-gradient(145deg,#9bd9ff,#2176b5); font-size: 12px; }
 .account-name { display: grid; gap: 3px; }
 .account-name strong { color: #f4f7ff; font-size: 11px; }

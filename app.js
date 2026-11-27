@@ -263,6 +263,15 @@ document.addEventListener("click", (event) => {
   if (!action) return;
   if (action.dataset.action === "open-account") document.querySelector("#account-modal").showModal();
   if (action.dataset.action === "close-account") document.querySelector("#account-modal").close();
+  if (action.dataset.action === "open-notifications") document.querySelector("#notifications-modal").showModal();
+  if (action.dataset.action === "close-notifications") document.querySelector("#notifications-modal").close();
+  if (action.dataset.action === "mark-notifications-read") {
+    const notificationButton = document.querySelector(".notification-button");
+    notificationButton.querySelector(".notification-count").hidden = true;
+    notificationButton.setAttribute("aria-label", "Notifications, no unread");
+    document.querySelector("#notifications-modal .notification-list").classList.add("all-read");
+    showToast("All notifications marked as read.");
+  }
   if (action.dataset.action === "add-model") document.querySelector("#model-modal").showModal();
   if (action.dataset.action === "export") exportModels();
   if (action.dataset.action === "start-assessment") openAssessmentForm();
